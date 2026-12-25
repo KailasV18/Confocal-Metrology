@@ -36,3 +36,12 @@ def test_missing_label_file_is_noticed_before_measuring(tmp_path):
         main([str(tmp_path), str(tmp_path / "results"), "--labels", "missing.csv"])
 
     assert not (tmp_path / "results").exists()
+
+
+def test_missing_label_file_is_noticed_before_measuring(tmp_path):
+    save_scan(tmp_path / "scan.plux", [Block(6, 6, 5, 0.5)])
+
+    with pytest.raises(SystemExit):
+        main([str(tmp_path), str(tmp_path / "results"), "--labels", "missing.csv"])
+
+    assert not (tmp_path / "results").exists()
