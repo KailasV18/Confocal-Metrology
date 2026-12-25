@@ -4,6 +4,7 @@ All lengths are in micrometres. A height map is a 2D array: the first index
 is the row (y) and the second is the column (x).
 """
 
+import zipfile
 from dataclasses import dataclass
 
 import numpy as np
@@ -42,3 +43,19 @@ def make_scan(blocks, shape, pixel_size, tilt=(0.0, 0.0), noise=0.0, seed=0):
     heights += tilt[0] * x + tilt[1] * y
     heights += np.random.default_rng(seed).normal(0.0, noise, shape)
     return heights
+
+
+def write_plux(path, heights, pixel_size):
+    """Save a height map with the parts of a .plux file that the reader uses."""
+    rows, columns = heights.shape
+    index = (
+        "<xml><GENERAL>"
+        f"<IMAGE_SIZE_X>{columns}</IMAGE_SIZE_X>"
+        f"<IMAGE_SIZE_Y>{rows}</IMAGE_SIZE_Y>"
+        f"<FOV_X>{pixel_size}</FOV_X>"
+        f"<FOV_Y>{pixel_size}</FOV_Y>"
+        "</GENERAL></xml>"
+    )
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr("index.xml", index)
+        archive.writestr("LAYER_0.raw", heights.astype("<f4").tobytes())
