@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "confocal-metrology"
+version = "0.1.0"
+description = "Measure printed microstructures in Sensofar confocal scans"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["confocal_metrology"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]
