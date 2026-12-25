@@ -13,6 +13,8 @@ def main(arguments=None):
     parser.add_argument("output", type=Path, help="folder for the results")
     parser.add_argument("--labels", help="CSV file with the laser powers")
     options = parser.parse_args(arguments)
+    if options.labels and not Path(options.labels).is_file():
+        parser.error(f"label file not found: {options.labels}")
 
     measured = measure_folder(options.scans)
     if not measured:
